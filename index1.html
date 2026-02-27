@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="tj">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S&M Shop.tj — Бозори онлайн Тоҷикистон</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Exo+2:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #e63946;
+    --primary-dark: #c1121f;
+    --primary-light: #ff6b6b;
+    --secondary: #1d3557;
+    --accent: #f4a261;
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface2: #f0f2f5;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 40px rgba(230,57,70,0.18);
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; }
+
+  /* HEADER */
+  .header-top {
+    background: var(--secondary);
+    padding: 6px 0;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+  .header-top-inner {
+    max-width: 1280px; margin: auto; padding: 0 20px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .header-top a { color: rgba(255,255,255,0.75); margin-left: 16px; }
+  .header-top a:hover { color: var(--accent); }
+
+  .header-main {
+    background: var(--surface);
+    padding: 14px 0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .header-main-inner {
+    max-width: 1280px; margin: auto; padding: 0 20px;
+    display: flex; align-items: center; gap: 24px;
+  }
+  .logo {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 900; font-size: 26px;
+    letter-spacing: -1px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .logo span:first-child { color: var(--secondary); }
+  .logo .amp { color: var(--primary); }
+  .logo span:last-child { color: var(--primary); }
+  .logo .dot { color: var(--text-muted); font-weight: 400; font-size: 18px; }
+
+  .search-wrap {
+    flex: 1;
+    display: flex;
+    border: 2px solid var(--border);
+    border-radius: 50px;
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .search-wrap:focus-within { border-color: var(--primary); }
+  .search-select {
+    border: none; outline: none;
+    background: var(--surface2);
+    padding: 0 14px;
+    font-family: inherit; font-size: 13px;
+    color: var(--text-muted);
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .search-input {
+    flex: 1; border: none; outline: none;
+    padding: 10px 16px; font-family: inherit; font-size: 14px;
+    background: transparent;
+  }
+  .search-btn {
+    background: var(--primary); border: none; cursor: pointer;
+    padding: 0 20px; color: white; font-size: 16px;
+    transition: background .2s;
+  }
+  .search-btn:hover { background: var(--primary-dark); }
+
+  .header-actions {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .action-btn {
+    display: flex; flex-direction: column; align-items: center;
+    padding: 8px 12px; border-radius: var(--radius-sm);
+    cursor: pointer; transition: background .2s; font-size: 11px;
+    color: var(--text-muted); gap: 3px; border: none; background: transparent;
+    font-family: inherit;
+  }
+  .action-btn:hover { background: var(--surface2); color: var(--primary); }
+  .action-btn svg { width: 22px; height: 22px; }
+  .action-btn .count {
+    position: absolute; top: -4px; right: -4px;
+    background: var(--primary); color: white;
+    border-radius: 50%; width: 17px; height: 17px;
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .action-btn-wrap { position: relative; }
+
+.btn-login {
+    background: var(--primary); color: white;
+    border: none; padding: 10px 22px;
+    border-radius: 50px; font-family: inherit; font-size: 13px;
+    font-weight: 700; cursor: pointer; white-space: nowrap;
+    transition: background .2s, transform .1s;
+  }
+  .btn-login:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+  /* NAV */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: auto; padding: 0 20px;
+    display: flex; align-items: center; gap: 0;
+  }
+  .nav-catalog {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 20px; background: var(--primary);
+    color: white; font-weight: 700; font-size: 14px;
+    cursor: pointer; transition: background .2s;
+  }
+  .nav-catalog:hover { background: var(--primary-dark); }
+  .nav-links { display: flex; align-items: center; flex: 1; }
+  .nav-link {
+    padding: 12px 16px; font-size: 13px; font-weight: 600;
+    color: var(--text); transition: color .2s;
+    white-space: nowrap;
+  }
+  .nav-link:hover { color: var(--primary); }
+  .nav-link.hot { color: var(--primary); }
+  .nav-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+  .nav-promo { font-size: 12px; color: var(--text-muted); }
+  .nav-promo b { color: var(--accent); }
+
+  /* HERO */
+  .hero-section {
+    max-width: 1280px; margin: 24px auto; padding: 0 20px;
+    display: grid; grid-template-columns: 1fr 340px; gap: 20px;
+  }
+  .hero-banner {
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--secondary) 0%, #16213e 100%);
+    padding: 50px 48px; position: relative; overflow: hidden;
+    min-height: 380px; display: flex; flex-direction: column; justify-content: center;
+    cursor: pointer;
+  }
+  .hero-banner::before {
+    content: ''; position: absolute; right: -40px; top: -40px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(230,57,70,0.3) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-banner::after {
+    content: ''; position: absolute; right: 60px; bottom: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(244,162,97,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    display: inline-block; background: var(--accent); color: white;
+    padding: 4px 14px; border-radius: 50px; font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px;
+    width: fit-content;
+  }
+  .hero-title {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 44px; font-weight: 900; color: white; line-height: 1.1;
+    margin-bottom: 12px; position: relative; z-index: 1;
+  }
+  .hero-title span { color: var(--primary-light); }
+  .hero-subtitle { color: rgba(255,255,255,0.7); font-size: 16px; margin-bottom: 28px; position: relative; z-index: 1; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--primary); color: white;
+    padding: 14px 30px; border-radius: 50px;
+    font-weight: 800; font-size: 15px; width: fit-content;
+    transition: transform .2s, box-shadow .2s; position: relative; z-index: 1;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(230,57,70,0.4); }
+  .hero-dots {
+    position: absolute; bottom: 20px; left: 48px;
+    display: flex; gap: 8px; z-index: 1;
+  }
+  .hero-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(255,255,255,0.3); cursor: pointer; transition: all .2s;
+  }
+  .hero-dot.active { background: var(--primary); width: 24px; border-radius: 4px; }
+
+  .hero-side { display: flex; flex-direction: column; gap: 20px; }
+  .mini-banner {
+    border-radius: var(--radius); padding: 24px 24px;
+    cursor: pointer; position: relative; overflow: hidden;
+
+transition: transform .2s; flex: 1;
+  }
+  .mini-banner:hover { transform: translateY(-2px); }
+  .mini-banner.blue { background: linear-gradient(135deg, #457b9d, #1d3557); }
+  .mini-banner.orange { background: linear-gradient(135deg, #f4a261, #e76f51); }
+  .mini-banner-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+  .mini-banner-title { font-family: 'Exo 2', sans-serif; font-size: 20px; font-weight: 800; color: white; margin-bottom: 8px; }
+  .mini-banner-desc { font-size: 12px; color: rgba(255,255,255,0.8); margin-bottom: 14px; }
+  .mini-banner-link { color: white; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 4px; }
+
+  /* CATEGORIES */
+  .section { max-width: 1280px; margin: 0 auto 32px; padding: 0 20px; }
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 22px; font-weight: 800; color: var(--text);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-title::after {
+    content: ''; display: block;
+    width: 40px; height: 4px;
+    background: var(--primary); border-radius: 2px;
+  }
+  .see-all {
+    color: var(--primary); font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .see-all:hover { text-decoration: underline; }
+
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 12px;
+  }
+  .cat-item {
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    background: var(--surface); border-radius: var(--radius);
+    padding: 18px 8px; cursor: pointer;
+    transition: all .2s; border: 2px solid transparent;
+    text-align: center;
+  }
+  .cat-item:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .cat-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; background: var(--surface2);
+  }
+  .cat-name { font-size: 11px; font-weight: 700; color: var(--text); line-height: 1.3; }
+
+  /* PRODUCTS */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+  }
+  .product-card {
+    background: var(--surface); border-radius: var(--radius);
+    overflow: hidden; cursor: pointer;
+    transition: all .25s; border: 1px solid var(--border);
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(230,57,70,0.3);
+  }
+  .product-badge {
+    position: absolute; top: 10px; left: 10px; z-index: 2;
+    padding: 3px 10px; border-radius: 50px;
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+  }
+  .badge-sale { background: var(--primary); color: white; }
+  .badge-new { background: #2d6a4f; color: white; }
+  .badge-hot { background: var(--accent); color: white; }
+  .product-wish {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: white; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1); cursor: pointer;
+    transition: all .2s; font-size: 15px;
+  }
+  .product-wish:hover { background: var(--primary); }
+  .product-img {
+    width: 100%; aspect-ratio: 1; object-fit: contain;
+    background: var(--surface2); padding: 16px;
+    transition: transform .3s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 60px;
+  }
+  .product-card:hover .product-img { transform: scale(1.05); }
+  .product-info { padding: 14px; }
+  .product-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.product-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+  .stars { color: #f4a261; font-size: 12px; }
+  .rating-count { font-size: 11px; color: var(--text-muted); }
+  .product-price-wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .product-price { font-family: 'Exo 2', sans-serif; font-size: 18px; font-weight: 800; color: var(--primary); }
+  .product-old-price { font-size: 12px; color: var(--text-muted); text-decoration: line-through; }
+  .product-discount { background: rgba(230,57,70,0.1); color: var(--primary); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+  .product-seller { font-size: 11px; color: var(--text-muted); margin-bottom: 10px; }
+  .btn-cart {
+    width: 100%; padding: 9px; border-radius: 8px;
+    background: var(--primary); color: white;
+    border: none; font-family: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: background .2s, transform .1s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-cart:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+  /* BANNER PROMO */
+  .promo-strip {
+    max-width: 1280px; margin: 0 auto 32px; padding: 0 20px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .promo-card {
+    border-radius: var(--radius); padding: 32px 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; overflow: hidden; position: relative;
+    transition: transform .2s;
+  }
+  .promo-card:hover { transform: translateY(-3px); }
+  .promo-card.promo-1 { background: linear-gradient(135deg, #e63946, #c1121f); }
+  .promo-card.promo-2 { background: linear-gradient(135deg, #1d3557, #457b9d); }
+  .promo-text-title { font-family: 'Exo 2', sans-serif; font-size: 26px; font-weight: 900; color: white; margin-bottom: 6px; }
+  .promo-text-sub { font-size: 13px; color: rgba(255,255,255,0.8); margin-bottom: 16px; }
+  .promo-btn { background: white; border: none; padding: 10px 24px; border-radius: 50px; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; transition: transform .15s; }
+  .promo-btn:hover { transform: scale(1.04); }
+  .promo-emoji { font-size: 72px; opacity: 0.9; }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--secondary); padding: 28px 0; margin-bottom: 32px;
+  }
+  .stats-inner {
+    max-width: 1280px; margin: auto; padding: 0 20px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .stat-item { text-align: center; }
+  .stat-number { font-family: 'Exo 2', sans-serif; font-size: 32px; font-weight: 900; color: var(--primary-light); }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+
+  /* FOOTER */
+  .footer { background: var(--text); color: rgba(255,255,255,0.8); padding: 48px 0 24px; margin-top: 48px; }
+  .footer-inner { max-width: 1280px; margin: auto; padding: 0 20px; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-brand .logo { font-size: 28px; margin-bottom: 12px; display: block; }
+  .footer-brand .logo span:first-child { color: white; }
+  .footer-desc { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 20px; }
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+    font-size: 16px; cursor: pointer; transition: background .2s;
+  }
+  .social-btn:hover { background: var(--primary); }
+  .footer-col h4 { font-family: 'Exo 2', sans-serif; font-size: 15px; font-weight: 700; color: white; margin-bottom: 16px; }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.55); transition: color .2s; }
+  .footer-links a:hover { color: var(--primary-light); }
+  .footer-bottom {
+    max-width: 1280px; margin: 32px auto 0; padding: 20px 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; color: rgba(255,255,255,0.4);
+  }
+  .pay-icons { display: flex; gap: 8px; align-items: center; }
+  .pay-icon {
+    background: rgba(255,255,255,0.1); border-radius: 6px;
+    padding: 4px 10px; font-size: 11px; font-weight: 700; color: white;
+  }
+
+  /* STICKY CART BUTTON MOBILE */
+  .sticky-cart {
+    display: none;
+    position: fixed; bottom: 20px; right: 20px; z-index: 200;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--primary); color: white;
+    font-size: 24px; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(230,57,70,0.4);
+    align-items: center; justify-content: center;
+    border: none;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); z-index: 300;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 20px; padding: 40px;
+    width: 420px; max-width: 90vw;
+    animation: modal-in .3s ease;
+  }
+  @keyframes modal-in { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-title { font-family: 'Exo 2', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+  .modal-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+  .modal-input {
+    width: 100%; padding: 13px 16px; border: 2px solid var(--border);
+    border-radius: 10px; font-family: inherit; font-size: 14px;
+    margin-bottom: 14px; outline: none; transition: border-color .2s;
+  }
+  .modal-input:focus { border-color: var(--primary); }
+  .modal-submit {
+    width: 100%; padding: 14px; background: var(--primary); color: white;
+    border: none; border-radius: 10px; font-family: inherit; font-size: 15px;
+    font-weight: 800; cursor: pointer; transition: background .2s; margin-bottom: 14px;
+  }
+  .modal-submit:hover { background: var(--primary-dark); }
+  .modal-close-btn { position: absolute; top: 16px; right: 16px; background: var(--surface2); border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 16px; }
+  .modal-relative { position: relative; }
+  .modal-divider { text-align: center; color: var(--text-muted); font-size: 13px; margin: 14px 0; position: relative; }
+  .modal-divider::before, .modal-divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--border); }
+  .modal-divider::before { left: 0; } .modal-divider::after { right: 0; }
+  .modal-register { text-align: center; font-size: 13px; color: var(--text-muted); }
+  .modal-register a { color: var(--primary); font-weight: 700; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--secondary); color: white;
+    padding: 12px 24px; border-radius: 50px; font-size: 14px; font-weight: 600;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2); z-index: 400;
+    transition: transform .3s;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--primary); color: white; padding: 8px 0;
+    overflow: hidden; position: relative;
+  }
+  .ticker {
+    display: inline-flex; gap: 60px;
+    animation: ticker 30s linear infinite;
+    white-space: nowrap;
+    font-size: 13px; font-weight: 600;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .cat-grid { grid-template-columns: repeat(4, 1fr); }
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero-section { grid-template-columns: 1fr; }
+    .hero-side { flex-direction: row; }
+  }
+  @media (max-width: 768px) {
+    .header-main-inner { flex-wrap: wrap; }
+    .search-wrap { order: 3; flex: 0 0 100%; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .cat-grid { grid-template-columns: repeat(4, 1fr); }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .promo-strip { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .sticky-cart { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>🔥 Нархҳои беҳтарин дар S&M Shop.tj</span>
+    <span>🚚 Расонидан ба тамоми Тоҷикистон</span>
+    <span>✅ Маҳсулоти аслӣ кафолатнок</span>
+    <span>💳 Пардохти онлайн бехатар</span>
+    <span>🎁 Туҳфаҳои рӯзи таваллуд</span>
+    <span>📱 Бештар аз 50,000 маҳсулот</span>
+    <span>🔥 Нархҳои беҳтарин дар S&M Shop.tj</span>
+    <span>🚚 Расонидан ба тамоми Тоҷикистон</span>
+    <span>✅ Маҳсулоти аслӣ кафолатнок</span>
+    <span>💳 Пардохти онлайн бехатар</span>
+    <span>🎁 Туҳфаҳои рӯзи таваллуд</span>
+    <span>📱 Бештар аз 50,000 маҳсулот</span>
+  </div>
+</div>
+
+<!-- HEADER TOP -->
+<div class="header-top">
+  <div class="header-top-inner">
+    <span>📞 +992 91 797-14-04 | support@smshop.tj</span>
+    <div>
+      <a href="#">Дар бораи мо</a>
+      <a href="#">Фурӯшандагон</a>
+      <a href="#">Блог</a>
+      <a href="#">Кӯмак</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER MAIN -->
+<header class="header-main">
+  <div class="header-main-inner">
+    <!-- LOGO -->
+    <a href="#" class="logo">
+      <span>S</span><span class="amp">&</span><span>M</span><span class="dot">shop.tj</span>
+    </a>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <select class="search-select">
+        <option>Ҳама</option>
+        <option>Телефонҳо</option>
+        <option>Либос</option>
+        <option>Хонаводорӣ</option>
+        <option>Компютерҳо</option>
+        <option>Автомобил</option>
+      </select>
+      <input type="text" class="search-input" placeholder="Маҳсулот ё бренд ҷустуҷӯ кунед..." id="searchInput">
+      <button class="search-btn" onclick="handleSearch()">🔍</button>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="header-actions">
+      <div class="action-btn-wrap">
+        <button class="action-btn" onclick="toggleWishlist()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span>Дӯстдошта</span>
+          <span class="count" id="wishCount">0</span>
+        </button>
+      </div>
+      <div class="action-btn-wrap">
+        <button class="action-btn" onclick="openCart()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Сабад</span>
+          <span class="count" id="cartCount">0</span>
+        </button>
+      </div>
+      <button class="btn-login" onclick="openLogin()">Вуруд / Бақайдгирӣ</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV BAR -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <div class="nav-catalog" onclick="alert('Каталог кушода мешавад!')">
+      ☰ &nbsp;Каталог
+    </div>
+    <div class="nav-links">
+      <a class="nav-link hot" href="#">🔥 Тахфифҳо</a>
+      <a class="nav-link" href="#">📱 Электроника</a>
+      <a class="nav-link" href="#">👗 Мӯд</a>
+
+<a class="nav-link" href="#">🏠 Хона</a>
+      <a class="nav-link" href="#">🚗 Автомобил</a>
+      <a class="nav-link" href="#">⚽ Спорт</a>
+      <a class="nav-link" href="#">🧸 Бозичаҳо</a>
+      <a class="nav-link" href="#">💄 Косметика</a>
+    </div>
+    <div class="nav-right">
+      <span class="nav-promo">🚚 Расонидан: <b>аз 15 сомонӣ</b></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-banner">
+    <span class="hero-tag">🔥 Акция</span>
+    <h1 class="hero-title">Нархҳои <span>шигифтангез</span><br>ҳар рӯз!</h1>
+    <p class="hero-subtitle">Бештар аз 50,000 маҳсулот аз беҳтарин фурӯшандагон.<br>Тафовути нарх то 70%!</p>
+    <a href="#" class="hero-cta" onclick="showToast('🛍️ Хариди хуш!')">Ҳоло харид кун →</a>
+    <div class="hero-dots">
+      <div class="hero-dot active"></div>
+      <div class="hero-dot"></div>
+      <div class="hero-dot"></div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="mini-banner blue">
+      <span class="mini-banner-label">Нав</span>
+      <div class="mini-banner-title">Смартфонҳои нав</div>
+      <div class="mini-banner-desc">iPhone, Samsung, Xiaomi — аз дасти аввал</div>
+      <a href="#" class="mini-banner-link">Бинед →</a>
+    </div>
+    <div class="mini-banner orange">
+      <span class="mini-banner-label">Тахфиф</span>
+      <div class="mini-banner-title">То -70% либос</div>
+      <div class="mini-banner-desc">Охири мавсим — нархи беҳтарин!</div>
+      <a href="#" class="mini-banner-link">Харид →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">Категорияҳо</h2>
+    <a href="#" class="see-all">Ҳама категорияҳо →</a>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-item" onclick="filterCategory('Телефонҳо')">
+      <div class="cat-icon">📱</div>
+      <span class="cat-name">Телефонҳо</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Компютер')">
+      <div class="cat-icon">💻</div>
+      <span class="cat-name">Компютер</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Телевизор')">
+      <div class="cat-icon">📺</div>
+      <span class="cat-name">Телевизор</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Либос')">
+      <div class="cat-icon">👗</div>
+      <span class="cat-name">Либос</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Пойафзол')">
+      <div class="cat-icon">👟</div>
+      <span class="cat-name">Пойафзол</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Хонаводорӣ')">
+      <div class="cat-icon">🏠</div>
+      <span class="cat-name">Хона</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Косметика')">
+      <div class="cat-icon">💄</div>
+      <span class="cat-name">Косметика</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Автомобил')">
+      <div class="cat-icon">🚗</div>
+      <span class="cat-name">Автомобил</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Спорт')">
+      <div class="cat-icon">⚽</div>
+      <span class="cat-name">Спорт</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Бозичаҳо')">
+      <div class="cat-icon">🧸</div>
+      <span class="cat-name">Бозичаҳо</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Озуқа')">
+      <div class="cat-icon">🍎</div>
+      <span class="cat-name">Озуқа</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Китобҳо')">
+      <div class="cat-icon">📚</div>
+      <span class="cat-name">Китобҳо</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Боғчадорӣ')">
+      <div class="cat-icon">🌱</div>
+      <span class="cat-name">Боғча</span>
+    </div>
+
+<div class="cat-item" onclick="filterCategory('Соатҳо')">
+      <div class="cat-icon">⌚</div>
+      <span class="cat-name">Соатҳо</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Камераҳо')">
+      <div class="cat-icon">📷</div>
+      <span class="cat-name">Камераҳо</span>
+    </div>
+    <div class="cat-item" onclick="filterCategory('Тиббӣ')">
+      <div class="cat-icon">💊</div>
+      <span class="cat-name">Тиббӣ</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">🔥 Маҳсулоти тавсияшуда</h2>
+    <a href="#" class="see-all">Ҳама маҳсулот →</a>
+  </div>
+  <div class="products-grid" id="productsGrid">
+    <!-- Products injected by JS -->
+  </div>
+</section>
+
+<!-- PROMO STRIP -->
+<div class="promo-strip">
+  <div class="promo-card promo-1" onclick="showToast('🔥 Акция барои шумо!')">
+    <div>
+      <div class="promo-text-title">Тахфифи 30%<br>Имрӯз!</div>
+      <div class="promo-text-sub">Бо истифода аз рамзи: SMSHOP30</div>
+      <button class="promo-btn" style="color:var(--primary)">Рамз гирифтан</button>
+    </div>
+    <div class="promo-emoji">🎉</div>
+  </div>
+  <div class="promo-card promo-2" onclick="showToast('📦 Тезакрасони бепул!')">
+    <div>
+      <div class="promo-text-title">Расонидани<br>бепул!</div>
+      <div class="promo-text-sub">Барои харидҳои аз 200 сомонӣ</div>
+      <button class="promo-btn" style="color:var(--secondary)">Харид кунед</button>
+    </div>
+    <div class="promo-emoji">🚚</div>
+  </div>
+</div>
+
+<!-- NEW ARRIVALS -->
+<section class="section">
+  <div class="section-header">
+    <h2 class="section-title">✨ Нав омад</h2>
+    <a href="#" class="see-all">Ҳама →</a>
+  </div>
+  <div class="products-grid" id="newArrivalsGrid">
+    <!-- injected by JS -->
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number" id="statSellers">0</div>
+      <div class="stat-label">Фурӯшандагон</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="statProducts">0</div>
+      <div class="stat-label">Маҳсулотҳо</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="statCustomers">0</div>
+      <div class="stat-label">Харидорон</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="statOrders">0</div>
+      <div class="stat-label">Фармоишҳо</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo"><span>S</span><span class="amp">&</span><span style="color:var(--primary-light)">M</span><span class="dot">shop.tj</span></span>
+      <p class="footer-desc">Бузургтарин бозори онлайн дар Тоҷикистон. Мо аз соли 2024 хизматрасонӣ мекунем. Маҳсулоти аслӣ, нархи адолатона, расонидан ба ҳама гӯшаҳои кишвар.</p>
+      <div class="footer-socials">
+        <div class="social-btn">📘</div>
+        <div class="social-btn">📸</div>
+        <div class="social-btn">💬</div>
+        <div class="social-btn">▶️</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Харидорон</h4>
+      <ul class="footer-links">
+        <li><a href="#">Чӣ гуна харид кардан</a></li>
+        <li><a href="#">Пардохт</a></li>
+        <li><a href="#">Расонидан</a></li>
+        <li><a href="#">Баргардонидан</a></li>
+        <li><a href="#">Кафолат</a></li>
+        <li><a href="#">Саволу ҷавоб</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Фурӯшандагон</h4>
+      <ul class="footer-links">
+        <li><a href="#">Шарики шудан</a></li>
+        <li><a href="#">Бақайдгирии фурӯшанда</a></li>
+        <li><a href="#">Шартҳо</a></li>
+        <li><a href="#">Реклама</a></li>
+
+<li><a href="#">Омор</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Тамос</h4>
+      <ul class="footer-links">
+        <li><a href="#">📞 +992 91 797-14-04</a></li>
+        <li><a href="#">✉️ info@smshop.tj</a></li>
+        <li><a href="#">📍 Душанбе, Тоҷикистон</a></li>
+        <li><a href="#">🕐 9:00 — 22:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 S&M Shop.tj — Ҳуқуқ маҳфуз аст</span>
+    <div class="pay-icons">
+      <span class="pay-icon">VISA</span>
+      <span class="pay-icon">DC</span>
+      <span class="pay-icon">ALIF</span>
+      <span class="pay-icon">KORTI MILLI</span>
+    </div>
+  </div>
+</footer>
+
+<!-- STICKY CART -->
+<button class="sticky-cart" onclick="openCart()">🛒</button>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeLoginOutside(event)">
+  <div class="modal modal-relative">
+    <button class="modal-close-btn" onclick="closeLogin()">✕</button>
+    <div class="modal-title">Хуш омадед!</div>
+    <div class="modal-sub">Ба S&M Shop.tj ворид шавед</div>
+    <input type="text" class="modal-input" placeholder="Рақами телефон (+992...)" id="phoneInput">
+    <input type="password" class="modal-input" placeholder="Рамз">
+    <button class="modal-submit" onclick="handleLogin()">Ворид шудан</button>
+    <div class="modal-divider">ё</div>
+    <div class="modal-register">
+      Аккаунт надоред? <a href="#" onclick="handleRegister()">Бақайдгирӣ</a>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// PRODUCT DATA
+const products = [
+  { id:1, name:'iPhone 15 Pro Max 256GB', price:'7,999', oldPrice:'9,500', discount:'-16%', emoji:'📱', badge:'sale', rating:'4.9', reviews:'1,243', seller:'TechStore.tj' },
+  { id:2, name:'Samsung Galaxy S24 Ultra', price:'8,490', oldPrice:'10,200', discount:'-17%', emoji:'📱', badge:'hot', rating:'4.8', reviews:'987', seller:'Samsung Tajik' },
+  { id:3, name:'MacBook Air M3 13"', price:'12,500', oldPrice:'14,000', discount:'-11%', emoji:'💻', badge:'new', rating:'5.0', reviews:'432', seller:'Apple TJ' },
+  { id:4, name:'Sony WH-1000XM5 Наушник', price:'1,890', oldPrice:'2,400', discount:'-21%', emoji:'🎧', badge:'sale', rating:'4.9', reviews:'2,100', seller:'SoundWorld' },
+  { id:5, name:'Apple Watch Series 9', price:'3,200', oldPrice:'3,800', discount:'-16%', emoji:'⌚', badge:'new', rating:'4.7', reviews:'654', seller:'Apple TJ' },
+  { id:6, name:'Xiaomi Robot Vacuum X10', price:'2,100', oldPrice:'2,800', discount:'-25%', emoji:'🤖', badge:'sale', rating:'4.6', reviews:'321', seller:'SmartHome.tj' },
+  { id:7, name:'Nike Air Max 270 кросс.', price:'890', oldPrice:'1,200', discount:'-26%', emoji:'👟', badge:'sale', rating:'4.8', reviews:'1,567', seller:'NikeTJ' },
+  { id:8, name:'Dyson V15 Detect Vacuum', price:'4,500', oldPrice:'5,200', discount:'-13%', emoji:'🌀', badge:'hot', rating:'4.9', reviews:'743', seller:'HomeShop.tj' },
+  { id:9, name:'LG OLED 55" 4K TV', price:'11,200', oldPrice:'13,500', discount:'-17%', emoji:'📺', badge:'new', rating:'4.8', reviews:'892', seller:'LG Tajik' },
+  { id:10, name:'Canon EOS R50 Camera', price:'6,800', oldPrice:'7,500', discount:'-9%', emoji:'📷', badge:'new', rating:'4.7', reviews:'234', seller:'PhotoPro.tj' },
+];
+
+const newArrivals = [
+  { id:11, name:'OnePlus 12 Pro 512GB', price:'6,200', oldPrice:'7,000', discount:'-11%', emoji:'📱', badge:'new', rating:'4.7', reviews:'125', seller:'OnePlus TJ' },
+  { id:12, name:'Adidas Ultraboost 23', price:'1,150', oldPrice:'1,500', discount:'-23%', emoji:'👟', badge:'new', rating:'4.8', reviews:'543', seller:'Adidas Store' },
+  { id:13, name:'Instant Pot Pro 10-in-1', price:'1,890', oldPrice:'2,300', discount:'-18%', emoji:'🥘', badge:'new', rating:'4.9', reviews:'876', seller:'KitchenPro' },
+
+{ id:14, name:'Kindle Paperwhite 2024', price:'1,100', oldPrice:'1,350', discount:'-19%', emoji:'📖', badge:'new', rating:'4.8', reviews:'342', seller:'BookWorld.tj' },
+  { id:15, name:'GoPro Hero 12 Black', price:'3,400', oldPrice:'4,000', discount:'-15%', emoji:'🎬', badge:'new', rating:'4.7', reviews:'213', seller:'ActionCam.tj' },
+];
+
+let cartCount = 0, wishCount = 0;
+
+function badgeClass(b) {
+  return b==='sale'?'badge-sale':b==='new'?'badge-new':'badge-hot';
+}
+
+function renderProducts(list, containerId) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = list.map(p => 
+    <div class="product-card" onclick="viewProduct(${p.id})">
+      <span class="product-badge ${badgeClass(p.badge)}">${p.badge==='sale'?'Тахфиф':p.badge==='new'?'Нав':'Хит'}</span>
+      <div class="product-wish" onclick="addWish(event,${p.id})">🤍</div>
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-rating">
+          <span class="stars">★★★★★</span>
+          <span class="rating-count">${p.rating} (${p.reviews})</span>
+        </div>
+        <div class="product-price-wrap">
+          <div>
+            <div class="product-price">${p.price} сом.</div>
+            <div class="product-old-price">${p.oldPrice} сом.</div>
+          </div>
+          <span class="product-discount">${p.discount}</span>
+        </div>
+        <div class="product-seller">🏪 ${p.seller}</div>
+        <button class="btn-cart" onclick="addCart(event,${p.id})">🛒 Ба сабад</button>
+      </div>
+    </div>
+  ).join('');
+}
+
+renderProducts(products, 'productsGrid');
+renderProducts(newArrivals, 'newArrivalsGrid');
+
+function addCart(e, id) {
+  e.stopPropagation();
+  cartCount++;
+  document.getElementById('cartCount').textContent = cartCount;
+  showToast('✅ Маҳсулот ба сабад илова шуд!');
+}
+
+function addWish(e, id) {
+  e.stopPropagation();
+  wishCount++;
+  document.getElementById('wishCount').textContent = wishCount;
+  e.currentTarget.textContent = '❤️';
+  showToast('❤️ Ба дӯстдоштаҳо илова шуд!');
+}
+
+function viewProduct(id) {
+  showToast('📦 Маҳсулоти ' + id + ' кушода мешавад...');
+}
+
+function handleSearch() {
+  const val = document.getElementById('searchInput').value;
+  if(val) showToast('🔍 Ҷустуҷӯ: "' + val + '"');
+}
+document.getElementById('searchInput').addEventListener('keypress', e => { if(e.key==='Enter') handleSearch(); });
+
+function filterCategory(name) {
+  showToast('📂 Категория: ' + name);
+}
+
+function openLogin() { document.getElementById('loginModal').classList.add('open'); }
+function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
+function closeLoginOutside(e) { if(e.target===document.getElementById('loginModal')) closeLogin(); }
+function handleLogin() {
+  const phone = document.getElementById('phoneInput').value;
+  if(phone) { closeLogin(); showToast('🎉 Хуш омадед! Бомуваффақ воридшудӣ!'); }
+  else showToast('⚠️ Рақами телефон ворид кунед');
+}
+function handleRegister() { closeLogin(); showToast('📋 Бақайдгирӣ кушода мешавад...'); }
+function openCart() { showToast('🛒 Сабади харид: ' + cartCount + ' маҳсулот'); }
+function toggleWishlist() { showToast('❤️ Дӯстдоштаҳо: ' + wishCount + ' маҳсулот'); }
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ANIMATED STATS
+function animateCount(el, target, suffix='') {
+  let cur = 0;
+  const step = Math.ceil(target/60);
+  const timer = setInterval(() => {
+    cur = Math.min(cur+step, target);
+    el.textContent = cur.toLocaleString() + suffix;
+    if(cur>=target) clearInterval(timer);
+
+}, 30);
+}
+const observer = new IntersectionObserver(entries => {
+  if(entries[0].isIntersecting) {
+    animateCount(document.getElementById('statSellers'), 1250, '+');
+    animateCount(document.getElementById('statProducts'), 52000, '+');
+    animateCount(document.getElementById('statCustomers'), 98000, '+');
+    animateCount(document.getElementById('statOrders'), 235000, '+');
+    observer.disconnect();
+  }
+});
+observer.observe(document.querySelector('.stats-bar'));
+
+// HERO DOTS
+const dots = document.querySelectorAll('.hero-dot');
+let currentDot = 0;
+setInterval(() => {
+  dots[currentDot].classList.remove('active');
+  currentDot = (currentDot+1)%dots.length;
+  dots[currentDot].classList.add('active');
+}, 3000);
+</script>
+</body>
+</html>
